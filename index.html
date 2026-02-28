@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at top right, #ffdde1, #ee9ca7);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.bg-glow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+.glow { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.5; animation: move 8s infinite alternate; }
+.g1 { width: 300px; height: 300px; background: #ffc3a0; top: -80px; left: -80px; }
+.g2 { width: 350px; height: 350px; background: #ffafbd; bottom: -120px; right: -120px; animation-delay: -4s; }
+
+@keyframes move { 0%{transform:translate(0,0)} 100%{transform:translate(40px,30px)} }
+
+.container { position: relative; z-index: 10; text-align: center; padding: 15px; animation: fadeIn 1s; width: 95%; max-width: 380px; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:translateY(0)} }
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: #ff2d6a;
+    text-shadow: 3px 3px 0px #fff, 6px 6px 0px rgba(255,182,193,0.5);
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: floatText 3s ease-in-out infinite;
+}
+.name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ff2d6a;
+    margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+@keyframes floatText { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.cake-btn { cursor: pointer; transition: all 0.5s; animation: floatCake 4s ease-in-out infinite; margin: 15px 0; display: inline-block; }
+.cake-btn:hover { transform: scale(1.05) rotate(-2deg); }
+.cake-img { width: 220px; height: auto; border-radius: 20px; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); }
+
+@keyframes floatCake { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+.tap-btn {
+    background: linear-gradient(135deg, #ff2d6a, #ff7eb3);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 15px 30px rgba(255, 45, 106, 0.4);
+    animation: pulse 2s infinite;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+.tap-btn:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(255, 45, 106, 0.5); }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+
+.floating { position: absolute; background: white; border-radius: 50%; opacity: 0.6; animation: fall linear infinite; z-index: 1; }
+@keyframes fall { 0%{transform:translateY(-10vh) rotate(0deg); opacity:0} 10%{opacity:0.6} 90%{opacity:0.6} 100%{transform:translateY(110vh) rotate(360deg); opacity:0} }
+
+/* Small phone adjustments */
+@media (max-width: 400px) {
+    h1 { font-size: 2.4rem; }
+    .name { font-size: 1.2rem; }
+    .cake-img { width: 180px; }
+    .tap-btn { padding: 12px 30px; font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+<div class="bg-glow">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div id="particles"></div>
+</div>
+<div class="container">
+    <h1>Happy Birthday<br>Baby <i class="fa-solid fa-heart"></i></h1>
+    <div class="name">CHELLA MAE </div>
+    <div class="cake-btn" onclick="location.href='page2.html'">
+        <img src="birthday.png" class="cake-img">
+    </div>
+    <button class="tap-btn" onclick="location.href='page2.html'">
+        TAP TO UNLOCK SURPRISE <i class="fa-solid fa-arrow-right"></i>
+    </button>
+</div>
+<script>
+for(let i=0; i<15; i++){
+    let p = document.createElement('div'); p.className='floating';
+    p.style.left = Math.random()*100 + '%';
+    p.style.width = p.style.height = Math.random()*8+4 + 'px';
+    p.style.animationDuration = Math.random()*8+8 + 's';
+    p.style.animationDelay = Math.random()*5 + 's';
+    document.getElementById('particles').appendChild(p);
+}
+</script>
+</body>
+</html>

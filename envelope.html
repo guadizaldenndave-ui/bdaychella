@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at top right, #ffdde1, #ee9ca7);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+.glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.5; }
+.g1 { width: 400px; height: 400px; background: #ffc3a0; top: -100px; left: -100px; }
+.g2 { width: 450px; height: 450px; background: #ffafbd; bottom: -120px; right: -120px; }
+
+/* Music Button */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #ff2d6a, #ff7eb3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 45, 106, 0.4);
+    z-index: 1000;
+    transition: all 0.3s;
+    border: none;
+}
+.music-btn i { color: white; font-size: 1.3rem; }
+.music-btn.playing { animation: rotateMusic 2s linear infinite; background: #ff2d6a; }
+.music-btn:hover { transform: scale(1.1); }
+
+@keyframes rotateMusic { from{transform: rotate(0deg);} to{transform: rotate(360deg);} }
+
+.container {
+    position: relative;
+    z-index: 10;
+    background: white;
+    padding: 40px 25px;
+    border-radius: 35px;
+    width: 100%;
+    max-width: 400px;
+    min-height: 600px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: slideUp 0.6s;
+}
+
+@keyframes slideUp { from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+    color: #ff2d6a;
+    font-size: 1.2rem;
+    transition: all 0.4s;
+    border: none;
+}
+.back-btn:hover { transform: rotate(360deg) scale(1.1); background: #ff2d6a; color: white; }
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #ff2d6a;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 0px #ffdde1;
+}
+
+p {
+    color: #886a78;
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    line-height: 1.7;
+    text-align: justify;
+    max-width: 100%;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+.gallery img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255,45,106,0.3);
+}
+.wide { grid-column: span 2; height: 200px !important; }
+
+@media (max-width: 480px) {
+    .container { padding: 30px 20px; min-height: 550px; }
+    h1 { font-size: 2.5rem; }
+    p { font-size: 1.1rem; line-height: 1.6; }
+    .gallery img { height: 120px; }
+    .wide { height: 180px !important; }
+    .back-btn { width: 45px; height: 45px; font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+</div>
+
+<!-- Music Button -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <i class="fa-solid fa-music"></i>
+</button>
+
+<!-- Audio Element -->
+<audio id="bgMusic" loop>
+    <source src="sound1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <button class="back-btn" onclick="location.href='page2.html'"><i class="fa-solid fa-arrow-left"></i></button>
+    <h1>Happy Birthday!</h1>
+    <p>
+happiest birthday to my main, I'm so proud of who you are and who you are becoming. You've stood by me during my happiest moments and held me together in the hardest ones. I honestly don't know if I would've made it through that day without you. You were there for me when no one else was and that means more than you know. No matter what life throws at you you'll always have me. I'll always be here to defend you, stand up for you, and fight for you. No matter how hard life gets, I hope you never forget that I am ALWAYS here for you. You can lean on me every time you feel tired. I will always be your safe space. I will always stay, even if it feels like everyone else is leaving. Whatever happens, just remember that I'm always here. I will always be here. Because no matter how cruel the world gets, you'll always have me. ILOVEEYOUUUUSOMUCHHH BABYYYY!! HAPPYBIRTHDAY
+    </p>
+    <div class="gallery">
+        <img src="1.jpg" class="wide">
+        <img src="2.jpg">
+        <img src="3.jpg">
+    </div>
+</div>
+
+<script>
+    var music = document.getElementById("bgMusic");
+    var btn = document.getElementById("musicBtn");
+    var icon = btn.querySelector("i");
+    
+    // AUTO PLAY WHEN PAGE LOADS
+    window.addEventListener('load', function() {
+        // Set volume
+        music.volume = 0.5;
+        
+        // Try to play
+        var playPromise = music.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.then(function() {
+                // Autoplay started!
+                btn.classList.add("playing");
+                icon.classList.remove("fa-music");
+                icon.classList.add("fa-pause");
+            }).catch(function(error) {
+                // Autoplay was prevented
+                console.log("Autoplay prevented - user must click first");
+            });
+        }
+    });
+
+    // Toggle play/pause
+    function toggleMusic() {
+        if (music.paused) {
+            music.play();
+            btn.classList.add("playing");
+            icon.classList.remove("fa-music");
+            icon.classList.add("fa-pause");
+        } else {
+            music.pause();
+            btn.classList.remove("playing");
+            icon.classList.remove("fa-pause");
+            icon.classList.add("fa-music");
+        }
+    }
+</script>
+
+</body>
+</html>
